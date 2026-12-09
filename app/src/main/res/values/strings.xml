@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">RGB BLEDOM</string>
+    <string name="notification_channel_name">Управление LED-лентой</string>
+    <string name="notification_channel_desc">Поддержка плавных эффектов и таймера сна в фоне</string>
+</resources>

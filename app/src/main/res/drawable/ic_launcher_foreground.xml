@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Expressive scalloped badge ring -->
+    <path
+        android:fillColor="#1AFFFFFF"
+        android:pathData="M54,24 C63,24 68,29 74,34 C79,40 84,45 84,54 C84,63 79,68 74,74 C68,79 63,84 54,84 C45,84 40,79 34,74 C29,68 24,63 24,54 C24,45 29,40 34,34 C40,29 45,24 54,24 Z" />
+    <!-- RGB prism ring accent -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,27 A27,27 0 1,1 53.99,27 Z"
+        android:strokeWidth="3.2">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:endX="81"
+                android:endY="81"
+                android:startX="27"
+                android:startY="27"
+                android:type="linear">
+                <item android:color="#FFFF6A00" android:offset="0.0" />
+                <item android:color="#FFFF2A85" android:offset="0.48" />
+                <item android:color="#FF00D4FF" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- RGB BLEDOM Bluetooth rune mark (matches PC app brand mark) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,34 L66,46 L54,54 L66,62 L54,74 L54,34 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="4.2" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M41.5,44.5 L54,54 L41.5,63.5"
+        android:strokeColor="#FFFFC36B"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="4.2" />
+</vector>
