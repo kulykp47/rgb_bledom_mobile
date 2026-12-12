@@ -42,7 +42,7 @@ jobs:
           if [ "${GITHUB_EVENT_NAME}" = "release" ]; then
             APK_NAME="RGB-BLEDOM-${TAG}.apk"
           else
-            APK_NAME="RGB-BLEDOM-v1.5.0.apk"
+            APK_NAME="RGB-BLEDOM-v1.5.1.apk"
           fi
           cp app/build/outputs/apk/release/app-release.apk "${APK_NAME}"
           echo "apk_name=${APK_NAME}" >> "$GITHUB_OUTPUT"

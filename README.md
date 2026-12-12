@@ -76,7 +76,7 @@
 
 ### Установка APK
 
-1. Откройте раздел **[Releases](../../releases)** и скачайте файл **`RGB-BLEDOM-v1.5.0.apk`**.
+1. Откройте раздел **[Releases](../../releases)** и скачайте файл **`RGB-BLEDOM-v1.5.1.apk`**.
 2. Установите APK на Android-смартфон (Android 8.0 и выше; при необходимости разрешите установку из неизвестных источников).
 3. При первом поиске выдайте разрешения на Bluetooth (на Android 12+ геолокация **не требуется** — используется флаг `neverForLocation`).
 
@@ -166,7 +166,7 @@ A native Android application built with **Kotlin, Jetpack Compose, and Material 
 
 ### Installing the APK
 
-1. Open **[Releases](../../releases)** and download **`RGB-BLEDOM-v1.5.0.apk`**.
+1. Open **[Releases](../../releases)** and download **`RGB-BLEDOM-v1.5.1.apk`**.
 2. Install the APK on your Android phone (Android 8.0+ / API 26+; allow installation from unknown sources if prompted).
 3. Grant Bluetooth permissions when scanning (on Android 12+, location permission is **not required** thanks to `neverForLocation`).
 
