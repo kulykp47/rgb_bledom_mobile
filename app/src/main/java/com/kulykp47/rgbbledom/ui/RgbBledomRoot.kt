@@ -38,7 +38,6 @@ import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.Lightbulb
 import androidx.compose.material.icons.rounded.LinkOff
 import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Terminal
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
@@ -84,7 +83,6 @@ import com.kulykp47.rgbbledom.state.LedAppController
 import com.kulykp47.rgbbledom.state.LedUiState
 import com.kulykp47.rgbbledom.ui.components.BleScannerSheet
 import com.kulykp47.rgbbledom.ui.components.StatusBannersColumn
-import com.kulykp47.rgbbledom.ui.screens.DebugConsoleScreen
 import com.kulykp47.rgbbledom.ui.screens.EffectsScreen
 import com.kulykp47.rgbbledom.ui.screens.LightControlScreen
 import com.kulykp47.rgbbledom.ui.screens.TimerSettingsScreen
@@ -98,7 +96,6 @@ private enum class AppTab(
     LIGHT("Свет", Icons.Rounded.Lightbulb),
     EFFECTS("Эффекты", Icons.Rounded.AutoAwesome),
     TIMER("Таймер", Icons.Rounded.Bedtime),
-    DEBUG("Отладка", Icons.Rounded.Terminal),
 }
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -121,12 +118,6 @@ fun RgbBledomRoot(
         controller.snackbar.collect { msg ->
             snackbarHostState.currentSnackbarData?.dismiss()
             snackbarHostState.showSnackbar(msg)
-        }
-    }
-
-    LaunchedEffect(controller) {
-        controller.openDebugTab.collect {
-            currentTab = AppTab.DEBUG
         }
     }
 
@@ -172,6 +163,7 @@ fun RgbBledomRoot(
 
         Scaffold(
             containerColor = Color.Transparent,
+            contentColor = MaterialTheme.colorScheme.onBackground,
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
             snackbarHost = {
                 SnackbarHost(hostState = snackbarHostState) { data ->
@@ -209,7 +201,6 @@ fun RgbBledomRoot(
                     AppTab.entries.forEach { tab ->
                         val selected = currentTab == tab
                         val showTimerBadge = tab == AppTab.TIMER && state.timerRemainingSec != null
-                        val showDebugBadge = tab == AppTab.DEBUG && state.ble.needsManualCharacteristic
 
                         NavigationBarItem(
                             selected = selected,
@@ -217,13 +208,9 @@ fun RgbBledomRoot(
                             icon = {
                                 BadgedBox(
                                     badge = {
-                                        if (showTimerBadge || showDebugBadge) {
+                                        if (showTimerBadge) {
                                             Badge(
-                                                containerColor = if (showDebugBadge) {
-                                                    MaterialTheme.colorScheme.error
-                                                } else {
-                                                    MaterialTheme.colorScheme.primary
-                                                },
+                                                containerColor = MaterialTheme.colorScheme.primary,
                                             )
                                         }
                                     },
@@ -263,7 +250,6 @@ fun RgbBledomRoot(
                         }
                     },
                     onDismissReconnect = { controller.bleManager.dismissUnexpectedDisconnectBanner() },
-                    onOpenDebugGatt = { currentTab = AppTab.DEBUG },
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
                 )
 
@@ -317,16 +303,6 @@ fun RgbBledomRoot(
                             onThemePreferenceChange = controller::setThemePreference,
                             onSystemDynamicColorChange = controller::setUseSystemDynamicColor,
                         )
-
-                        AppTab.DEBUG -> DebugConsoleScreen(
-                            state = state,
-                            onProtocolOverrideChange = controller::setProtocolOverride,
-                            onSelectCharacteristic = controller::selectCharacteristic,
-                            onSendManualHex = controller::sendManualHex,
-                            onClearLogs = controller::clearLogs,
-                            onFormatLogsForCopy = controller::formatLogsText,
-                            onShowMessage = controller::showMessage,
-                        )
                     }
                 }
             }
@@ -373,6 +349,7 @@ private fun ExpressiveAppHeader(
     onTimerBadgeClick: () -> Unit,
 ) {
     val ble = state.ble
+    val accent = LocalLedAccent.current
     var splitMenuExpanded by remember { mutableStateOf(false) }
 
     val pulseTransition = rememberInfiniteTransition(label = "connectDotPulse")
@@ -402,7 +379,7 @@ private fun ExpressiveAppHeader(
         // Row 1: Brand + Connect/Disconnect SplitButton
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Row(
@@ -427,14 +404,19 @@ private fun ExpressiveAppHeader(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = "RGB BLEDOM",
-                        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.ExtraBold),
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.ExtraBold),
+                        color = if (accent.isDarkTheme) Color.White else MaterialTheme.colorScheme.onBackground,
                         maxLines = 1,
+                        softWrap = false,
+                        overflow = TextOverflow.Ellipsis,
                     )
                     Text(
                         text = "BLE LED-контроллер",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
+                        softWrap = false,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
             }
@@ -486,6 +468,7 @@ private fun ExpressiveAppHeader(
                             leadingButton = {
                                 SplitButtonDefaults.LeadingButton(
                                     onClick = onQuickConnectClick,
+                                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                                 ) {
                                     Icon(
                                         imageVector = Icons.AutoMirrored.Rounded.BluetoothSearching,
@@ -586,7 +569,7 @@ private fun ExpressiveAppHeader(
                     val secondaryText = when {
                         ble.isConnecting -> "Поиск сервисов GATT"
                         ble.isConnected -> if (ble.needsManualCharacteristic) {
-                            "Ручной выбор TX"
+                            "Нестандартный BLE"
                         } else {
                             ble.activeProfile.shortLabel
                         }

@@ -28,9 +28,8 @@
 - **Два режима поиска BLE-устройств:**
   - **Быстрый поиск** по популярным префиксам (`LEDBLE`, `Triones`, `ELK-BLEDOM`, `MELK`, `QHM`, `LED`) и известным LED-сервисам (`0xFFE5`, `0xFFD5`, `0xFFF0`, `0xFFE0`, `0xAE00`).
   - **Все BLE** — отображение всех ближайших BLE-устройств без фильтра по имени (с уровнем сигнала RSSI и MAC-адресом).
-- **Автоопределение протокола и ручной fallback:**
+- **Автоопределение протокола:**
   - Автоматический выбор **Профиля A (LEDBLE / Triones)** или **Профиля B (ELK-BLEDOM)** по дереву GATT.
-  - Если стандартный профиль не найден — ручной выбор любой записываемой характеристики и ручное переключение протокола в консоли отладки.
 - **Надёжная передача пакетов BLE:**
   - Сериализованная очередь записи GATT + троттлинг **70 мс** (leading + trailing edge) с гарантированной доставкой финального значения.
   - Автоматический выбор `WRITE_TYPE_NO_RESPONSE` с фолбэком на `WRITE_TYPE_DEFAULT`.
@@ -46,10 +45,6 @@
 - **Калибровка RGB и таймер сна:**
   - Переключение порядка каналов (`RGB`, `RBG`, `GRB`, `GBR`, `BRG`, `BGR`) с автосохранением.
   - Таймер автовыключения (`15 / 30 / 60 мин` + произвольно `1–720 мин`) с обратным отсчётом в шапке и на карточке.
-- **Консоль отладки BLE (GATT & HEX):**
-  - Дерево всех GATT Services и Characteristics с бейджами свойств (`read`, `write`, `writeNoResp`, `notify`, `indicate`).
-  - Лог отправленных HEX-пакетов с миллисекундными метками, копированием и очисткой.
-  - Ручная отправка произвольных HEX-пакетов (например, `CC 23 33` или `7E 00 04 F0 00 01 FF 00 EF`).
 
 ### Поддерживаемые протоколы BLE
 
@@ -123,9 +118,8 @@ A native Android application built with **Kotlin, Jetpack Compose, and Material 
 - **Dual BLE Device Discovery:**
   - **Quick Scan** filtered by common LED controller prefixes (`LEDBLE`, `Triones`, `ELK-BLEDOM`, `MELK`, `QHM`, `LED`) and known LED service UUIDs (`0xFFE5`, `0xFFD5`, `0xFFF0`, `0xFFE0`, `0xAE00`).
   - **All BLE** — lists all nearby BLE devices without name filtering, displaying RSSI signal strength and MAC address.
-- **Automatic Protocol Detection & Manual Fallback:**
+- **Automatic Protocol Detection:**
   - Automatically inspects GATT services and selects **Profile A (LEDBLE / Triones)** or **Profile B (ELK-BLEDOM)**.
-  - Manual fallback mode lets you pick any writable characteristic and override the protocol right from the Debug Console.
 - **Reliable BLE Packet Delivery:**
   - Serialized GATT write queue + **70 ms** leading/trailing throttling guaranteeing final values are always delivered.
   - Prefers `WRITE_TYPE_NO_RESPONSE` with automatic fallback to `WRITE_TYPE_DEFAULT`.
@@ -141,10 +135,6 @@ A native Android application built with **Kotlin, Jetpack Compose, and Material 
 - **RGB Calibration & Sleep Timer:**
   - Switchable RGB channel order (`RGB`, `RBG`, `GRB`, `GBR`, `BRG`, `BGR`) persisted automatically.
   - Auto-off sleep timer (`15 / 30 / 60 min` + custom `1–720 min`) with live countdown in both the header and timer card.
-- **BLE Debug Console (GATT & HEX):**
-  - Interactive GATT Services & Characteristics explorer with property badges (`read`, `write`, `writeNoResp`, `notify`, `indicate`).
-  - Millisecond-timestamped HEX packet log with copy & clear actions.
-  - Manual raw HEX packet sender (e.g. `CC 23 33` or `7E 00 04 F0 00 01 FF 00 EF`).
 
 ### Supported BLE Protocols
 
@@ -206,7 +196,7 @@ rgb_bledom_mobile/
 │   ├── data/       # DataStore SettingsRepository
 │   ├── model/      # Domain models & ColorMath
 │   ├── state/      # LedAppController (60fps dual loop, sleep timer, BLE dispatch) & LedViewModel
-│   └── ui/         # MaterialExpressiveTheme, ColorWheel, ExpressivePowerButton, 4 Compose screens
+│   └── ui/         # MaterialExpressiveTheme, ColorWheel, ExpressivePowerButton, 3 Compose screens
 ├── app/src/test/   # Unit tests for BLE packets, HEX parser, GATT detection & ColorMath
 └── .github/workflows/build-apk.yml
 ```

@@ -118,9 +118,6 @@ class LedAppController(
     private val _snackbar = MutableSharedFlow<String>(extraBufferCapacity = 16)
     val snackbar: SharedFlow<String> = _snackbar.asSharedFlow()
 
-    private val _openDebugTab = MutableSharedFlow<Unit>(extraBufferCapacity = 4)
-    val openDebugTab: SharedFlow<Unit> = _openDebugTab.asSharedFlow()
-
     private var dualLoopJob: Job? = null
     private var dualPhase: Double = 0.0
     @Volatile
@@ -189,7 +186,7 @@ class LedAppController(
                             lastDualBleKey = ""
                         }
                         val msg = if (snap.needsManualCharacteristic) {
-                            "Подключено к ${snap.deviceName} — выберите характеристику записи вручную"
+                            "Подключено к ${snap.deviceName} — нестандартный профиль BLE"
                         } else {
                             "Подключено к ${snap.deviceName} (${snap.activeProfile.shortLabel})"
                         }
@@ -202,9 +199,7 @@ class LedAppController(
                             emitToast("Отключено от «${event.deviceName}»")
                         }
                     }
-                    BleEvent.ManualCharacteristicRequired -> {
-                        _openDebugTab.tryEmit(Unit)
-                    }
+                    BleEvent.ManualCharacteristicRequired -> Unit
                     is BleEvent.Toast -> {
                         emitToast(event.message)
                     }

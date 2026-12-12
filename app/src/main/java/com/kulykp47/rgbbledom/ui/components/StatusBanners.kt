@@ -18,7 +18,6 @@ import androidx.compose.material.icons.rounded.Build
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -37,7 +36,6 @@ fun StatusBannersColumn(
     onEnableBluetooth: () -> Unit,
     onQuickReconnect: () -> Unit,
     onDismissReconnect: () -> Unit,
-    onOpenDebugGatt: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -186,21 +184,10 @@ fun StatusBannersColumn(
                                 color = MaterialTheme.colorScheme.onTertiaryContainer,
                             )
                             Text(
-                                text = "Ни Профиль A (LEDBLE / Triones), ни Профиль B (ELK-BLEDOM) не обнаружены автоматически. Выберите характеристику записи вручную.",
+                                text = "Ни Профиль A (LEDBLE / Triones), ни Профиль B (ELK-BLEDOM) не обнаружены автоматически.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.86f),
                             )
-                        }
-                    }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.End,
-                    ) {
-                        FilledTonalButton(
-                            onClick = onOpenDebugGatt,
-                            shape = RoundedCornerShape(14.dp),
-                        ) {
-                            Text("Открыть GATT-дерево")
                         }
                     }
                 }
